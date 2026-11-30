@@ -1390,7 +1390,9 @@ msgid "Miscellaneous"
 msgstr ""
 
 #. module: payroll
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:payroll.selection__hr_contract__schedule_pay__monthly
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
 msgid "Monthly"
 msgstr ""
 
@@ -2379,4 +2381,175 @@ msgstr ""
 #: model:ir.model.fields,help:payroll.field_hr_payslip_line__amount_percentage_base
 #: model:ir.model.fields,help:payroll.field_hr_salary_rule__amount_percentage_base
 msgid "result will be affected to a variable"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Add a note"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "All"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Batches"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Contracts ending in the next 30 days"
+msgstr ""
+
+#. module: payroll
+#: model:ir.actions.client,name:payroll.payroll_dashboard_action
+#: model:ir.ui.menu,name:payroll.payroll_menu_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard_notes.js:0
+msgid "Delete"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard_notes.js:0
+msgid "Delete the note \"%s\"?"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Double-click to rename"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Draft payslips"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.js:0
+msgid "Employee Trend"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Employees without a running contract"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Employees without bank account number"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Employees without payslip for %s"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.js:0
+msgid "Employer Cost"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "No notes yet."
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "No payslip batch yet."
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_note.py:0
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard_notes.js:0
+#: model:ir.model.fields,field_description:payroll.field_hr_payroll_note__note
+msgid "Note"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Nothing to report."
+msgstr ""
+
+#. module: payroll
+#: model:ir.model,name:payroll.model_hr_payroll_dashboard
+msgid "Payroll Dashboard"
+msgstr ""
+
+#. module: payroll
+#: model:ir.model,name:payroll.model_hr_payroll_note
+msgid "Payroll Dashboard Note"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Payslips to confirm"
+msgstr ""
+
+#. module: payroll
+#. odoo-python
+#: code:addons/payroll/models/hr_payroll_dashboard.py:0
+msgid "Running contracts without salary structure"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard_chart.js:0
+msgid "Sample data"
+msgstr ""
+
+#. module: payroll
+#: model:ir.model.fields,field_description:payroll.field_hr_salary_rule_category__dashboard_employer_cost
+msgid "Show in Employer Cost"
+msgstr ""
+
+#. module: payroll
+#: model:ir.model.fields,help:payroll.field_hr_salary_rule_category__dashboard_employer_cost
+msgid ""
+"Show the totals of this category in the employer cost chart of the payroll "
+"dashboard. If no category is flagged, the categories NET, DED and COMP are "
+"shown."
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Warnings"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Yearly"
+msgstr ""
+
+#. module: payroll
+#. odoo-javascript
+#: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
+msgid "Yearly / Monthly"
 msgstr ""

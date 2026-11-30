@@ -1,0 +1,52 @@
+.o_payroll_dashboard {
+    .o_payroll_dashboard_grid {
+        display: grid;
+        gap: map-get($spacers, 3);
+        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr);
+        grid-template-rows: minmax(18rem, auto) 26rem;
+        grid-template-areas:
+            "warnings batches notes"
+            "cost employees notes";
+
+        @include media-breakpoint-down(lg) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: none;
+            grid-template-areas: "warnings" "batches" "cost" "employees" "notes";
+        }
+    }
+
+    .o_payroll_dashboard_warnings {
+        grid-area: warnings;
+    }
+    .o_payroll_dashboard_batches {
+        grid-area: batches;
+    }
+    .o_payroll_dashboard_notes {
+        grid-area: notes;
+        min-height: 26rem;
+    }
+    .o_payroll_dashboard_employer_cost {
+        grid-area: cost;
+    }
+    .o_payroll_dashboard_employees {
+        grid-area: employees;
+    }
+
+    .card-title {
+        font-size: 1.4rem;
+        margin-bottom: map-get($spacers, 3);
+    }
+
+    .o_payroll_dashboard_count {
+        width: 4rem;
+    }
+
+    .o_payroll_dashboard_chart {
+        min-height: 18rem;
+    }
+
+    .o_payroll_dashboard_note .note-editable,
+    .o_payroll_dashboard_note .odoo-editor-editable {
+        min-height: 20rem;
+    }
+}

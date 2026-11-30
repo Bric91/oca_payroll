@@ -50,6 +50,12 @@
             ['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]
         </field>
     </record>
+    <record model="ir.rule" id="hr_payroll_note_rule_company">
+        <field name="name">Payroll Dashboard Note: multi-company</field>
+        <field name="model_id" ref="model_hr_payroll_note" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record model="ir.rule" id="hr_payroll_structure_rule_company">
         <field name="name">Payroll Structure: multi-company</field>
         <field name="model_id" ref="model_hr_payroll_structure" />

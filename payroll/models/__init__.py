@@ -15,3 +15,5 @@ from . import hr_payslip_worked_days
 from . import hr_payslip_run
 from . import res_config_settings
 from . import res_company
+from . import hr_payroll_dashboard
+from . import hr_payroll_note
