@@ -68,7 +68,7 @@ class HrSalaryRule(models.Model):
 # payslip: hr.payslip object
 # payslips: object containing payslips (browsable)
 # employee: hr.employee object
-# contract: hr.contract object
+# contract: hr.version object
 # rules: object containing the rules code (previously computed)
 # categories: object containing the computed salary rule categories
 #    (sum of amount of all rules belonging to that category).
@@ -120,7 +120,7 @@ class HrSalaryRule(models.Model):
 # payslip: hr.payslip object
 # payslips: object containing payslips (browsable)
 # employee: hr.employee object
-# contract: hr.contract object
+# contract: hr.version object
 # rules: object containing the rules code (previously computed)
 # categories: object containing the computed salary rule categories
 #    (sum of amount of all rules belonging to that category).
@@ -291,7 +291,7 @@ Here is the error received:
 
     def _satisfy_condition(self, localdict):
         """
-        @param contract_id: id of hr.contract to be tested
+        @param contract_id: id of hr.version to be tested
         @return: returns True if the given rule match the condition for the
                  given contract. Return False otherwise.
         """

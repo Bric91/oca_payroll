@@ -9,8 +9,7 @@ class HrContract(models.Model):
     allows to configure different Salary structure
     """
 
-    _inherit = "hr.contract"
-    _description = "Employee Contract"
+    _inherit = "hr.version"
 
     struct_id = fields.Many2one("hr.payroll.structure", string="Salary Structure")
     schedule_pay = fields.Selection(
@@ -27,9 +26,6 @@ class HrContract(models.Model):
         index=True,
         default="monthly",
         help="Defines the frequency of the wage payment.",
-    )
-    resource_calendar_id = fields.Many2one(
-        required=True, help="Employee's working schedule."
     )
 
     def get_all_structures(self):

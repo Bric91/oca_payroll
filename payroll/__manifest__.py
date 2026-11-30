@@ -2,7 +2,7 @@
 
 {
     "name": "Payroll",
-    "version": "18.0.1.4.1",
+    "version": "18.0.2.0.0",
     "category": "Payroll",
     "website": "https://github.com/OCA/payroll",
     "sequence": 38,
@@ -10,7 +10,9 @@
     "license": "LGPL-3",
     "author": "Odoo SA, Odoo Community Association (OCA)",
     "depends": [
-        "hr_work_entry_holidays",
+        "hr_holidays",
+        # hr.version (backport per Odoo 18 di Odoo 19) al posto di hr_contract
+        "bric_hr_contract_version",
         "mail",
     ],
     "data": [

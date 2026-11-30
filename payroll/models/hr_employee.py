@@ -22,6 +22,14 @@ class HrEmployee(models.Model):
         "the company default; leave empty otherwise.",
     )
 
+    # campi della versione (hr.version) sul dipendente, come in Odoo 19
+    struct_id = fields.Many2one(
+        related="version_id.struct_id", readonly=False, groups="hr.group_hr_manager"
+    )
+    schedule_pay = fields.Selection(
+        related="version_id.schedule_pay", readonly=False, groups="hr.group_hr_manager"
+    )
+
     def _compute_payslip_count(self):
         for employee in self:
             employee.payslip_count = len(employee.slip_ids)
