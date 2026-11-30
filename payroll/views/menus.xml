@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
+    <record id="payroll_dashboard_action" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">payroll_dashboard</field>
+    </record>
     <!-- Root Menus -->
     <menuitem
         id="payroll_menu_root"
         name="Payroll"
         sequence="45"
         web_icon="payroll,static/description/icon.png"
+        action="payroll_dashboard_action"
+    />
+    <menuitem
+        id="payroll_menu_dashboard"
+        name="Dashboard"
+        parent="payroll_menu_root"
+        action="payroll_dashboard_action"
+        sequence="1"
+        groups="payroll.group_payroll_user"
     />
     <menuitem
         id="payroll_menu_configuration"

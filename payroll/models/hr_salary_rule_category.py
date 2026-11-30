@@ -23,6 +23,12 @@ class HrSalaryRuleCategory(models.Model):
         "hr.salary.rule", "category_id", string="Salary Rule Categories"
     )
     note = fields.Text(string="Description")
+    dashboard_employer_cost = fields.Boolean(
+        string="Show in Employer Cost",
+        help="Show the totals of this category in the employer cost chart of the "
+        "payroll dashboard. If no category is flagged, the categories NET, DED "
+        "and COMP are shown.",
+    )
     company_id = fields.Many2one(
         "res.company",
         string="Company",

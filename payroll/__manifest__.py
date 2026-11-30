@@ -2,7 +2,7 @@
 
 {
     "name": "Payroll",
-    "version": "18.0.2.0.0",
+    "version": "18.0.2.1.0",
     "category": "Payroll",
     "website": "https://github.com/OCA/payroll",
     "sequence": 38,
@@ -40,6 +40,11 @@
         "wizard/hr_payroll_send_email.xml",
         "wizard/hr_payslip_change_state_view.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "payroll/static/src/payroll_dashboard/**/*",
+        ],
+    },
     "demo": ["demo/hr_payroll_demo.xml"],
     "application": True,
     "maintainers": ["appstogrow", "nimarosa"],

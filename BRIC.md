@@ -14,3 +14,7 @@ Ramo `18.0` di OCA/payroll con il contratto su `hr.version` (backport di Odoo 19
 - `payroll_contract_advantages` e `payroll_hr_public_holidays`: non adeguati, `installable: False`.
 
 Al passaggio a Odoo 19 si torna al ramo `19.0` di OCA.
+- Bacheca paghe (`payroll`, menu Bacheca, azione client `payroll_dashboard`) sul modello di quella enterprise: avvisi
+  (estendibili ereditando `hr.payroll.dashboard._get_dashboard_warnings`), ultimi batch, costi del datore di lavoro
+  per categoria (flag "Mostra nei costi del datore di lavoro" sulla categoria; senza flag NET, DED e COMP),
+  andamento dei dipendenti sotto contratto e note a schede (`hr.payroll.note`, per azienda).

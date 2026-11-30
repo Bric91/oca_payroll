@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="payroll.PayrollDashboard">
+        <div class="o_action o_payroll_dashboard h-100 overflow-auto bg-view">
+            <div class="o_payroll_dashboard_grid p-3">
+                <!-- Avvisi -->
+                <section
+                    class="o_payroll_dashboard_card o_payroll_dashboard_warnings card"
+                >
+                    <div class="card-body">
+                        <h2 class="card-title">Warnings</h2>
+                        <table
+                            t-if="state.data.warnings.length"
+                            class="table table-hover mb-0"
+                        >
+                            <tbody>
+                                <tr
+                                    t-foreach="state.data.warnings"
+                                    t-as="warning"
+                                    t-key="warning_index"
+                                    class="cursor-pointer"
+                                    t-on-click="() => this.openWarning(warning)"
+                                >
+                                    <td
+                                        class="o_payroll_dashboard_count text-center fw-bold"
+                                        t-out="warning.count"
+                                    />
+                                    <td class="text-primary" t-out="warning.name" />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="text-muted mt-3">
+                            <i
+                            class="fa fa-check-circle text-success me-1"
+                        />Nothing to report.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Batch -->
+                <section
+                    class="o_payroll_dashboard_card o_payroll_dashboard_batches card"
+                >
+                    <div class="card-body">
+                        <div
+                            class="d-flex align-items-baseline justify-content-between"
+                        >
+                            <h2 class="card-title">Batches</h2>
+                            <a
+                                href="#"
+                                class="fw-bold"
+                                t-on-click.prevent="openAllBatches"
+                            >All</a>
+                        </div>
+                        <table
+                            t-if="state.data.batches.length"
+                            class="table table-hover mb-0"
+                        >
+                            <tbody>
+                                <tr
+                                    t-foreach="state.data.batches"
+                                    t-as="batch"
+                                    t-key="batch.id"
+                                    class="cursor-pointer"
+                                    t-on-click="() => this.openBatch(batch)"
+                                >
+                                    <td>
+                                        <div class="fw-bold" t-out="batch.name" />
+                                        <small class="text-muted"><t
+                                            t-out="batch.date_start"
+                                        /> - <t t-out="batch.date_end" /></small>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <span class="text-muted me-2">
+                                            <t t-out="batch.slip_count" />
+                                            <i
+                                                class="fa fa-file-text-o"
+                                                title="Payslips"
+                                            />
+                                        </span>
+                                        <span
+                                            class="badge rounded-pill"
+                                            t-att-class="batchBadgeClass(batch)"
+                                            t-out="batch.state_label"
+                                        />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="text-muted mt-3">No payslip batch yet.</p>
+                    </div>
+                </section>
+
+                <!-- Note -->
+                <section
+                    class="o_payroll_dashboard_card o_payroll_dashboard_notes card"
+                >
+                    <PayrollDashboardNotes notes="state.data.notes" />
+                </section>
+
+                <!-- Grafici -->
+                <section
+                    class="o_payroll_dashboard_card o_payroll_dashboard_employer_cost card"
+                >
+                    <PayrollDashboardChart
+                        title="employerCostTitle"
+                        data="state.data.employer_cost"
+                        currency="state.data.employer_cost.currency"
+                        stacked="true"
+                    />
+                </section>
+                <section
+                    class="o_payroll_dashboard_card o_payroll_dashboard_employees card"
+                >
+                    <PayrollDashboardChart
+                        title="employeesTitle"
+                        data="state.data.employees"
+                    />
+                </section>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="payroll.PayrollDashboardChart">
+        <div class="card-body d-flex flex-column">
+            <div
+                class="d-flex flex-wrap align-items-baseline justify-content-between column-gap-3"
+            >
+                <h2 class="card-title" t-out="props.title" />
+                <div class="d-flex align-items-center gap-2 small text-nowrap">
+                    <span>Yearly</span>
+                    <div class="form-check form-switch mb-0">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            role="switch"
+                            t-att-checked="state.period === 'monthly'"
+                            t-on-change="togglePeriod"
+                            aria-label="Yearly / Monthly"
+                        />
+                    </div>
+                    <span>Monthly</span>
+                </div>
+            </div>
+            <div class="o_payroll_dashboard_chart position-relative flex-grow-1">
+                <canvas t-ref="canvas" />
+            </div>
+        </div>
+    </t>
+
+    <t t-name="payroll.PayrollDashboardNotes">
+        <div class="d-flex flex-column h-100">
+            <ul class="nav nav-tabs px-2 pt-2 flex-nowrap overflow-auto">
+                <li
+                    t-foreach="state.notes"
+                    t-as="note"
+                    t-key="note.id"
+                    class="nav-item"
+                >
+                    <a
+                        href="#"
+                        class="nav-link d-flex align-items-center gap-2 text-nowrap"
+                        t-att-class="{'active': note.id === state.activeId}"
+                        t-on-click.prevent="() => this.selectNote(note)"
+                        t-on-dblclick.prevent="() => this.startRename(note)"
+                    >
+                        <input
+                            t-if="state.editingId === note.id"
+                            class="o_input"
+                            type="text"
+                            t-att-value="note.name"
+                            t-on-blur="(ev) => this.renameNote(note, ev)"
+                            t-on-keydown="(ev) => this.onRenameKeydown(note, ev)"
+                            t-on-click.stop=""
+                            t-ref="autofocus"
+                        />
+                        <span
+                            t-else=""
+                            t-out="note.name"
+                            title="Double-click to rename"
+                        />
+                        <i
+                            t-if="note.id === state.activeId"
+                            class="fa fa-times text-muted"
+                            title="Delete"
+                            t-on-click.stop.prevent="() => this.deleteNote(note)"
+                        />
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        href="#"
+                        class="nav-link"
+                        title="Add a note"
+                        t-on-click.prevent="addNote"
+                    >
+                        <i class="fa fa-plus" />
+                    </a>
+                </li>
+            </ul>
+            <div
+                class="o_payroll_dashboard_note_body flex-grow-1 p-3 overflow-auto"
+                t-on-focusout="saveNote"
+            >
+                <t t-if="state.activeId">
+                    <Record
+                        t-key="state.activeId"
+                        resModel="'hr.payroll.note'"
+                        resId="state.activeId"
+                        fieldNames="['note']"
+                        mode="'edit'"
+                        t-slot-scope="data"
+                    >
+                        <t t-out="setRecord(data.record)" />
+                        <Field
+                            name="'note'"
+                            record="data.record"
+                            class="'o_payroll_dashboard_note h-100'"
+                        />
+                    </Record>
+                </t>
+                <p t-else="" class="text-muted">No notes yet.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

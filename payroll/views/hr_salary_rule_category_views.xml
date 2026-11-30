@@ -15,6 +15,7 @@
                         <group>
                             <field name="code" required="require_code" />
                             <field name="parent_id" />
+                            <field name="dashboard_employer_cost" />
                         </group>
                     </group>
                     <notebook>
