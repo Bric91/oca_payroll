@@ -793,6 +793,10 @@ msgstr "Definizione figli"
 
 #. module: payroll
 #: model:ir.model.fields.selection,name:payroll.selection__hr_payslip_run__state__close
+msgid "Closed"
+msgstr "Chiuso"
+
+#. module: payroll
 #: model_terms:ir.ui.view,arch_db:payroll.hr_payslip_run_view_form
 msgid "Close"
 msgstr "Chiudi"
@@ -2636,7 +2640,7 @@ msgstr "Aggiungi una nota"
 #. module: payroll
 #. odoo-javascript
 #: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
-msgid "All"
+msgid "All batches"
 msgstr "Tutti"
 
 #. module: payroll

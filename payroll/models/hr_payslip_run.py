@@ -19,7 +19,7 @@ class HrPayslipRun(models.Model):
         readonly=True,
     )
     state = fields.Selection(
-        [("draft", "Draft"), ("close", "Close")],
+        [("draft", "Draft"), ("close", "Closed")],
         string="Status",
         index=True,
         readonly=True,

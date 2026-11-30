@@ -62,9 +62,12 @@ class HrPayrollDashboard(models.AbstractModel):
 
     @api.model
     def _get_dashboard_warnings(self):
-        company = self.env.company
+        # aziende selezionate nel menu: la madre con le filiali, non solo quella attiva
+        companies = self.env.companies
         today = fields.Date.context_today(self)
-        employees = self.env["hr.employee"].search([("company_id", "=", company.id)])
+        employees = self.env["hr.employee"].search(
+            [("company_id", "in", companies.ids)]
+        )
         if not employees:
             return []
         warnings = [
@@ -144,7 +147,7 @@ class HrPayrollDashboard(models.AbstractModel):
             )
         )
 
-        company_slips = [("company_id", "in", (company.id, False))]
+        company_slips = [("company_id", "in", [*companies.ids, False])]
         warnings.append(
             self._warning(
                 _("Draft payslips"),
@@ -171,7 +174,7 @@ class HrPayrollDashboard(models.AbstractModel):
             self.env["hr.payslip.run"]._fields["state"]._description_selection(self.env)
         )
         runs = self.env["hr.payslip.run"].search(
-            [("company_id", "=", self.env.company.id)], limit=limit
+            [("company_id", "in", self.env.companies.ids)], limit=limit
         )
         return [
             {
@@ -182,6 +185,8 @@ class HrPayrollDashboard(models.AbstractModel):
                 "state": run.state,
                 "state_label": state_labels.get(run.state, run.state),
                 "slip_count": run.slip_count,
+                # con più aziende selezionate si mostra di quale è il batch
+                "company": run.company_id.name if len(self.env.companies) > 1 else "",
             }
             for run in runs
         ]
@@ -191,7 +196,7 @@ class HrPayrollDashboard(models.AbstractModel):
     @api.model
     def _get_dashboard_notes(self):
         notes = self.env["hr.payroll.note"].search(
-            [("company_id", "=", self.env.company.id)]
+            [("company_id", "in", self.env.companies.ids)]
         )
         return [
             {"id": note.id, "name": note.name, "note": note.note or ""}
@@ -244,7 +249,11 @@ class HrPayrollDashboard(models.AbstractModel):
                             ("category_id", "in", categories.ids),
                             ("slip_id.state", "=", "done"),
                             ("slip_id.credit_note", "=", credit_note),
-                            ("slip_id.company_id", "in", (self.env.company.id, False)),
+                            (
+                                "slip_id.company_id",
+                                "in",
+                                [*self.env.companies.ids, False],
+                            ),
                             ("date_from", ">=", periods[0][1]),
                             ("date_from", "<=", periods[-1][2]),
                         ],
@@ -279,7 +288,7 @@ class HrPayrollDashboard(models.AbstractModel):
     @api.model
     def _get_dashboard_employees(self):
         employees = self.env["hr.employee"].search(
-            [("company_id", "=", self.env.company.id)]
+            [("company_id", "in", self.env.companies.ids)]
         )
         # _get_contracts su un recordset vuoto dà i contratti di tutti i dipendenti
         count = (
