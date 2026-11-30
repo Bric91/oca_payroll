@@ -641,6 +641,10 @@ msgstr ""
 
 #. module: payroll
 #: model:ir.model.fields.selection,name:payroll.selection__hr_payslip_run__state__close
+msgid "Closed"
+msgstr ""
+
+#. module: payroll
 #: model_terms:ir.ui.view,arch_db:payroll.hr_payslip_run_view_form
 msgid "Close"
 msgstr ""
@@ -2392,7 +2396,7 @@ msgstr ""
 #. module: payroll
 #. odoo-javascript
 #: code:addons/payroll/static/src/payroll_dashboard/payroll_dashboard.xml:0
-msgid "All"
+msgid "All batches"
 msgstr ""
 
 #. module: payroll

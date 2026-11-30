@@ -51,7 +51,7 @@
                                 href="#"
                                 class="fw-bold"
                                 t-on-click.prevent="openAllBatches"
-                            >All</a>
+                            >All batches</a>
                         </div>
                         <table
                             t-if="state.data.batches.length"
@@ -66,7 +66,14 @@
                                     t-on-click="() => this.openBatch(batch)"
                                 >
                                     <td>
-                                        <div class="fw-bold" t-out="batch.name" />
+                                        <div class="fw-bold">
+                                            <t t-out="batch.name" />
+                                            <span
+                                                t-if="batch.company"
+                                                class="fw-normal text-muted ms-1"
+                                                t-out="'· ' + batch.company"
+                                            />
+                                        </div>
                                         <small class="text-muted"><t
                                             t-out="batch.date_start"
                                         /> - <t t-out="batch.date_end" /></small>
@@ -75,7 +82,7 @@
                                         <span class="text-muted me-2">
                                             <t t-out="batch.slip_count" />
                                             <i
-                                                class="fa fa-file-text-o"
+                                                class="fa fa-file-text-o ms-1"
                                                 title="Payslips"
                                             />
                                         </span>
