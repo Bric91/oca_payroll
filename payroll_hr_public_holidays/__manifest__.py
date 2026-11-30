@@ -11,6 +11,6 @@
     "author": "Nimarosa, Odoo Community Association (OCA)",
     "depends": ["payroll", "hr_holidays", "calendar_public_holiday"],
     "data": [],
-    "installable": True,
+    "installable": False,
     "maintainers": ["nimarosa"],
 }

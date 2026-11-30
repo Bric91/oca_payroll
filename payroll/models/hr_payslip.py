@@ -119,7 +119,7 @@ class HrPayslip(models.Model):
         tracking=True,
     )
     contract_id = fields.Many2one(
-        "hr.contract",
+        "hr.version",
         string="Contract",
         readonly=True,
         tracking=True,
@@ -306,7 +306,9 @@ class HrPayslip(models.Model):
         ):
             day_from = datetime.combine(date_from, time.min)
             day_to = datetime.combine(date_to, time.max)
-            day_contract_start = datetime.combine(contract.date_start, time.min)
+            day_contract_start = datetime.combine(
+                contract.contract_date_start or contract.date_start, time.min
+            )
             # Support for the hr_public_holidays module.
             contract = contract.with_context(
                 employee_id=self.employee_id.id, exclude_public_holidays=True
@@ -333,7 +335,7 @@ class HrPayslip(models.Model):
         )
         leaves = {}
         calendar = contract.resource_calendar_id
-        tz = timezone(calendar.tz)
+        tz = timezone(calendar.tz or contract.employee_id.tz or "UTC")
         day_leave_intervals = contract.employee_id.list_leaves(
             day_from, day_to, calendar=contract.resource_calendar_id
         )
@@ -343,16 +345,20 @@ class HrPayslip(models.Model):
                 holiday.holiday_status_id,
                 {
                     "name": holiday.holiday_status_id.name or _("Global Leaves"),
-                    "sequence": (
-                        holiday.holiday_status_id.work_entry_type_id.sequence
-                        if holiday.holiday_status_id.work_entry_type_id
-                        else 5
-                    ),
-                    "code": (
-                        holiday.holiday_status_id.work_entry_type_id.code
-                        if holiday.holiday_status_id.work_entry_type_id
-                        else "GLOBAL"
-                    ),
+                    # hr_work_entry non e' installato (dipende da hr_contract): come
+                    # in OCA payroll 19 si usa il tipo di presenza solo se esiste
+                    "sequence": getattr(
+                        getattr(holiday.holiday_status_id, "work_entry_type_id", None),
+                        "sequence",
+                        5,
+                    )
+                    or 5,
+                    "code": getattr(
+                        getattr(holiday.holiday_status_id, "work_entry_type_id", None),
+                        "code",
+                        "GLOBAL",
+                    )
+                    or "GLOBAL",
                     "number_of_days": 0.0,
                     "number_of_hours": 0.0,
                     "contract_id": contract.id,
@@ -432,7 +438,7 @@ class HrPayslip(models.Model):
         under the `payroll.` prefix.
 
         This method is evaluated once per payslip.
-        :param contracts: Recordset of all hr.contract records in this payslip
+        :param contracts: Recordset of all hr.version records in this payslip
         :return: a dictionary of discreet values and/or Browsable Objects
         """
         self.ensure_one()
@@ -452,8 +458,8 @@ class HrPayslip(models.Model):
 
         This method is evaluated once for every contract in the payslip.
 
-        :param contract: The current hr.contract being processed
-        :param contracts: Recordset of all hr.contract records in this payslip
+        :param contract: The current hr.version being processed
+        :param contracts: Recordset of all hr.version records in this payslip
         :return: a dictionary of discreet values and/or Browsable Objects
         """
         self.ensure_one()
@@ -637,18 +643,20 @@ class HrPayslip(models.Model):
             return res
         # We check if contract_id is present, if not we fill with the
         # first contract of the employee. If not contract present, we return.
-        if not self.env.context.get("contract"):
-            contract_ids = employee.contract_id.ids
+        date_from = fields.Date.to_date(date_from)
+        date_to = fields.Date.to_date(date_to)
+        if self.env.context.get("contract") and contract_id:
+            contract_ids = [contract_id]
         else:
-            if contract_id:
-                contract_ids = [contract_id]
-            else:
-                contract_ids = employee._get_contracts(
-                    date_from=date_from, date_to=date_to
-                ).ids
+            # come OCA payroll 19: una versione per contratto che tocca il periodo
+            contract_ids = (
+                employee._get_contracts(date_start=date_from, date_end=date_to)
+                .get(employee.id, self.env["hr.version"])
+                .ids
+            )
         if not contract_ids:
             return res
-        contract = self.env["hr.contract"].browse(contract_ids[0])
+        contract = self.env["hr.version"].browse(contract_ids[0])
         res["value"].update({"contract_id": contract.id})
         # We check if struct_id is already filled, otherwise we assign the contract struct. # noqa: E501
         # If contract don't have a struct, we return.
@@ -660,7 +668,7 @@ class HrPayslip(models.Model):
                 return res
             res["value"].update({"struct_id": struct.id})
         # Computation of the salary input and worked_day_lines
-        contracts = self.env["hr.contract"].browse(contract_ids)
+        contracts = self.env["hr.version"].browse(contract_ids)
         worked_days_line_ids = self.get_worked_day_lines(contracts, date_from, date_to)
         input_line_ids = self.get_inputs(contracts, date_from, date_to)
         res["value"].update(
@@ -684,14 +692,31 @@ class HrPayslip(models.Model):
         return localdict
 
     def _get_employee_contracts(self):
-        contracts = self.env["hr.contract"]
+        contracts = self.env["hr.version"]
         for payslip in self:
             if payslip.contract_id.ids:
-                contracts |= payslip.contract_id
+                # solo se il contratto tocca il periodo del cedolino (come OCA payroll 19);
+                # se la versione indicata non e' quella del periodo, quella dello stesso
+                # contratto (stesso inizio) in vigore nel periodo
+                version = payslip.contract_id
+                if not version._is_overlapping_period(
+                    payslip.date_from, payslip.date_to
+                ):
+                    version = (
+                        payslip.employee_id._get_contracts(
+                            date_start=payslip.date_from, date_end=payslip.date_to
+                        )
+                        .get(payslip.employee_id.id, payslip.env["hr.version"])
+                        .filtered(
+                            lambda v, start=version.contract_date_start: start
+                            and v.contract_date_start == start
+                        )
+                    )
+                contracts |= version
             else:
                 contracts |= payslip.employee_id._get_contracts(
-                    date_from=payslip.date_from, date_to=payslip.date_to
-                )
+                    date_start=payslip.date_from, date_end=payslip.date_to
+                ).get(payslip.employee_id.id, payslip.env["hr.version"])
         return contracts
 
     @api.onchange("struct_id")
@@ -736,7 +761,7 @@ class HrPayslip(models.Model):
                 contract_ids = payslip._get_employee_contracts().ids
                 if not contract_ids:
                     continue
-                payslip.contract_id = payslip.env["hr.contract"].browse(contract_ids[0])
+                payslip.contract_id = payslip.env["hr.version"].browse(contract_ids[0])
             # Assign struct_id automatically when the user don't selected one.
             if not payslip.struct_id and not payslip.env.context.get("struct_id"):
                 if not payslip.contract_id.struct_id:

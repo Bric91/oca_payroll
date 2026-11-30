@@ -16,4 +16,6 @@
     ],
     "application": True,
     "maintainers": ["nimarosa"],
+    # fork Bric su hr.version: modulo non adeguato (usa hr.contract)
+    "installable": False,
 }
