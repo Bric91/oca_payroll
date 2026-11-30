@@ -695,11 +695,24 @@ class HrPayslip(models.Model):
         contracts = self.env["hr.version"]
         for payslip in self:
             if payslip.contract_id.ids:
-                # solo se il contratto tocca il periodo del cedolino (come OCA payroll 19)
-                if payslip.contract_id._is_overlapping_period(
+                # solo se il contratto tocca il periodo del cedolino (come OCA payroll 19);
+                # se la versione indicata non e' quella del periodo, quella dello stesso
+                # contratto (stesso inizio) in vigore nel periodo
+                version = payslip.contract_id
+                if not version._is_overlapping_period(
                     payslip.date_from, payslip.date_to
                 ):
-                    contracts |= payslip.contract_id
+                    version = (
+                        payslip.employee_id._get_contracts(
+                            date_start=payslip.date_from, date_end=payslip.date_to
+                        )
+                        .get(payslip.employee_id.id, payslip.env["hr.version"])
+                        .filtered(
+                            lambda v, start=version.contract_date_start: start
+                            and v.contract_date_start == start
+                        )
+                    )
+                contracts |= version
             else:
                 contracts |= payslip.employee_id._get_contracts(
                     date_start=payslip.date_from, date_end=payslip.date_to
