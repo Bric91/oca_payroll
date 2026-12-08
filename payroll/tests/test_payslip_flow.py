@@ -247,8 +247,8 @@ class TestPayslipFlow(TestPayslipBase):
 
     def test_get_contracts_multiple(self):
         # Prepare two sequential contracts within current month
-        # date fisse dentro il mese corrente (con "oggi" e "domani" l'ultimo giorno del mese
-        # il secondo contratto cadeva nel mese dopo)
+        # date fisse dentro il mese corrente (con "oggi" e "domani" l'ultimo
+        # giorno del mese il secondo contratto cadeva nel mese dopo)
         first = Date.today().replace(day=1)
         first_day = first.strftime("%Y-%m-%d")
         mid_day = (first + timedelta(days=9)).strftime("%Y-%m-%d")
