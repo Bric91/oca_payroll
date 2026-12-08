@@ -18,6 +18,7 @@ Al passaggio a Odoo 19 si torna al ramo `19.0` di OCA. I file mantengono i nomi 
 
 La CI di OCA (`test.yml`, `pre-commit.yml`) non è adatta a questo fork: i test cercano `bric_hr_contract_version` su PyPI
 e falliscono; i test si fanno con lo stack di `odoo-dev-infra`.
+
 - Bacheca paghe (`payroll`, menu Bacheca, azione client `payroll_dashboard`) sul modello di quella enterprise: avvisi
   (estendibili ereditando `hr.payroll.dashboard._get_dashboard_warnings`), ultimi batch, costi del datore di lavoro
   per categoria (flag "Mostra nei costi del datore di lavoro" sulla categoria; senza flag NET, DED e COMP),

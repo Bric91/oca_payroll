@@ -81,7 +81,8 @@ class TestPayrollAccount(common.TransactionCase):
             }
         )
 
-        # contratto = versione del dipendente (hr.version): si scrive su quella creata con lui
+        # contratto = versione del dipendente (hr.version): si scrive su quella
+        # creata con lui
         self.hr_employee_john.version_ids.write(
             {
                 "contract_date_end": fields.Date.to_string(
